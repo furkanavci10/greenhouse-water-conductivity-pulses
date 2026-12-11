@@ -141,3 +141,5 @@ set_io raw_reply[30] M1
 set_io raw_reply[31] M2
 set_io raw_valid M3
 set_io raw_ready M4
+set_io source_is_context M5
+set_io source_ready M6

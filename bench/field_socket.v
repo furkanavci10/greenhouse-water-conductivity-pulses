@@ -1,5 +1,6 @@
 module field_socket(
     input clk,lane_clk,reset,
+    input source_is_context, output reg source_ready,
     input [15:0] polarity_sample,input sample_valid,
     input [19:0] reference_sample,input reference_valid,
     input [31:0] ctl_word,input ctl_valid,output ctl_ready,
@@ -13,6 +14,7 @@ module field_socket(
     reg wr;
     assign ctl_ready=!reply_valid || reply_ready;
     always @(posedge lane_clk) begin
+        source_ready<=!reset && (!source_is_context || !reference_valid);
         if(reference_valid) observed<=reference_sample;
         observed_again<=observed;
     end
